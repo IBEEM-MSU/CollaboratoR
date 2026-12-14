@@ -6,7 +6,7 @@ test_that("can read the list of doc URLs using read gsheet", {
     warning("you must set the environment variable TEST_ID_LIST_URL to a sheet with a list of urls for this to work")
 
   } else {
-    gdrive_setup()
+    skip_if_no_google()
     df <- read_gsheet_by_url(gurl = doc_with_list_url, sheet_id = 1, has_description_line = FALSE)
     expect_true(typeof(df)=='list')
     expect_true('ID_new' %in% names(df))
@@ -22,6 +22,7 @@ test_that("can read the list of doc URLs", {
     warning("you must set the environment variable TEST_ID_LIST_URL to a sheet with a list of urls for this to work")
 
   } else {
+    skip_if_no_google()
     urls.df <- read_url_list(gurl = doc_with_list_url, id_column = id_column, url_column='url')
 
     expect_true(typeof(urls.df)=='list')
@@ -43,6 +44,7 @@ test_that("can use a URL in the list of doc URLs ", {
     warning("you must set the environment variable TEST_ID_LIST_URL to a sheet with a list of urls for this to work")
 
   } else {
+    skip_if_no_google()
     urls.df <- read_url_list(gurl = doc_with_list_url, id_column = id_column, url_column='url')
     data.df <- read_gsheet_by_url(gurl = urls.df$url[1], sheet_id = 1, has_description_line = TRUE)
     expect_true(typeof(data.df)=='list')

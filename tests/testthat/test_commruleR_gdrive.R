@@ -10,13 +10,35 @@ test_that("tests work", {
 })
 
 
+test_that("get_drive_email prefers the argument, then PROJECT_EMAIL", {
+  withr::local_envvar(PROJECT_EMAIL = "env@example.com")
+  expect_equal(get_drive_email("arg@example.com"), "arg@example.com")
+  expect_equal(get_drive_email(), "env@example.com")
+})
+
+test_that("get_drive_email falls back to gargle default when nothing is set", {
+  withr::local_envvar(PROJECT_EMAIL = "")
+  expect_equal(get_drive_email(), gargle::gargle_oauth_email())
+})
+
+test_that("remove_comment_line removes line 2 and keeps the rest", {
+  f <- withr::local_tempfile(fileext = ".csv")
+  writeLines(c("a,b", "description,description", "1,2", "3,4"), f)
+  out <- remove_comment_line(f, line_numbers = 2)
+  expect_equal(out, f)
+  expect_equal(readLines(f), c("a,b", "1,2", "3,4"))
+})
+
 test_that("can setup auth to google drive", {
-  result = gdrive_setup()
-  google_auth_for_testing()
-  expect_true(result)
+  skip_if_no_google()
+  expect_true(gdrive_setup())
+  expect_true(googledrive::drive_has_token())
+  expect_true(googlesheets4::gs4_has_token())
 })
 
 test_that("can get gs file spec from url", {
+  skip_if_no_google()
+  skip_if(test_url == "", "TEST_URL not set")
   result <- get_gsfile(file_name_or_url=test_url)
   expect_true(!is.null(result))
   # todo: use regex test, which I can find that returns the whole string
@@ -28,6 +50,8 @@ test_that("can get gs file spec from url", {
 })
 
 test_that("can get gs file spec", {
+  skip_if_no_google()
+  skip_if(Sys.getenv('PROJECT_SHARE_DRIVE') == "", "PROJECT_SHARE_DRIVE not set")
   test_drive_path <- 'CommAssemblyRULES'
   test_drive_file <-'Year Mapping'
   shared_drive = Sys.getenv('PROJECT_SHARE_DRIVE')
@@ -43,6 +67,8 @@ test_that("can get gs file spec", {
 })
 
 test_that("can download_csv_file", {
+  skip_if_no_google()
+  skip_if(Sys.getenv('PROJECT_SHARE_DRIVE') == "", "PROJECT_SHARE_DRIVE not set")
   test_drive_path <- 'CommAssemblyRULES'
   test_drive_file <- 'Year Mapping'
   shared_drive = Sys.getenv('PROJECT_SHARE_DRIVE')
