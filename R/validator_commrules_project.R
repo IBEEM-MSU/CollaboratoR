@@ -133,7 +133,7 @@ validate_and_save_one<-function(id, urls.df = NULL, verbose = FALSE){
 #' to get all the CollaboratoR functions loaded
 #' save to CSV
 validate_all<- function(urls.df=NULL, drive_email =NULL){
-  if(!gsheet_auth_setup(drive_email)){
+  if(!gdrive_setup(drive_email)){
     warning("could not authenticate with google sheets api")
     return(FALSE)
   }
