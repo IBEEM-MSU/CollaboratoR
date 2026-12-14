@@ -34,7 +34,7 @@ library(CollaboratoR)
 # address, set it here.   If none is sent, the auth setup function will look in 
 # the environment (e.g. .Renviron file)
 drive_email <- Sys.getenv('PROJECT_EMAIL')
-authenticated <- CollaboratoR::gsheet_auth_setup(drive_email = drive_email)
+authenticated <- CollaboratoR::gdrive_setup(drive_email = drive_email)
 if(!authenticated) {
   print("EDIT AND ADD YOUR EMAIL IF YOU DON'T HAVE AN EMAIL IN .Renviron FILE")
   stop()
@@ -280,7 +280,7 @@ data(commassembly_rules_env_str)
 # before running this, authenticate. 
 # if you don't have ths PROJECT_EMAIL set in .Renviron, edit the next line
 drive_email = Sys.getenv('PROJECT_EMAIL')
-stopifnot(gsheet_auth_setup(drive_email = drive_email))
+stopifnot(gdrive_setup(drive_email = drive_email))
 
 
 # list of URLS from google drive to a data sheet
