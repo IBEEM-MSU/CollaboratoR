@@ -2,16 +2,7 @@
 % Please edit documentation in R/gdrive.R
 \name{read_data_sheet}
 \alias{read_data_sheet}
-\title{read in google sheet for formatted for specific project, similar to how the
-readr package works for read_csv with a spec sheet
-data sheet features
-\itemize{
-\item allows you to skip top row(s) of data  - allows for sheets that have
-non-data rows that are descriptive
-\item numeric columns can have numeric strings and those will be converted to
-NAs, e.g. can indicate "NA" in numeric cells
-\item requires a spec sheet that uses names per \code{type_converter_fun()}
-}}
+\title{read in a google sheet formatted for a specific project, validated against a specification}
 \usage{
 read_data_sheet(
   gurl,
@@ -23,30 +14,27 @@ read_data_sheet(
 )
 }
 \arguments{
-\item{gurl}{google sheet url or ID per googlesheets package}
+\item{gurl}{google sheet url or ID per googlesheets4}
 
-\item{tab_name}{sheet tab name or number, forward to sheet param in  googlesheets4::read_sheet}
+\item{tab_name}{sheet tab name or number, passed to the \code{sheet} param of googlesheets4::read_sheet}
 
 \item{spec.df}{data.frame that is the specification, must have columns col_name and data_str}
 
-\item{rows_to_skip}{integer default 1, number of rows to skip, not including
-col names.  some sheets have non-data or documentation in first rows
-set to 0 to not skip any rows}
+\item{rows_to_skip}{integer default 1, number of rows to skip after the column names.
+some sheets have documentation in the first rows. Use 0 to not skip any rows}
 
-\item{use_readr}{logical default TRUE, use readr::type_convert() to validate}
+\item{use_readr}{logical default TRUE, use readr::type_convert() to convert types}
+
+\item{quiet}{logical default TRUE, suppress googlesheets4 messages about the sheet and range}
 }
 \value{
-data.frame or NA if there is a problem
+data.frame (or list of data.frame and \code{warnings} if there were conversion problems), or NA if the columns don't match the spec
 }
 \description{
-read in google sheet for formatted for specific project, similar to how the
-readr package works for read_csv with a spec sheet
-data sheet features
+Similar to how readr::read_csv works with a spec.
 \itemize{
-\item allows you to skip top row(s) of data  - allows for sheets that have
-non-data rows that are descriptive
-\item numeric columns can have numeric strings and those will be converted to
-NAs, e.g. can indicate "NA" in numeric cells
+\item skips non-data rows at the top that are descriptive
+\item numeric columns can contain "NA" strings, which become NA
 \item requires a spec sheet that uses names per \code{type_converter_fun()}
 }
 }

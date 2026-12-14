@@ -2,7 +2,7 @@
 % Please edit documentation in R/gdrive.R
 \name{read_gsheet_by_url}
 \alias{read_gsheet_by_url}
-\title{read data in a google sheet from a URL and tab number}
+\title{read data in a google sheet from a URL and tab}
 \usage{
 read_gsheet_by_url(
   gurl,
@@ -12,25 +12,18 @@ read_gsheet_by_url(
 )
 }
 \arguments{
-\item{gurl}{url of a google sheet (and only a google sheet, not doc)}
+\item{gurl}{url or id of a google sheet}
 
-\item{sheet_id}{optional the name or number of the tab (1, 2), defaults to 1, see read_sheet() fn}
+\item{sheet_id}{optional the name or number of the tab (1, 2), defaults to 1, see \code{sheet} in googlesheets4::read_sheet()}
 
-\item{has_description_line}{does the sheet have row 2 as description of data, if TRUE (default), remove it}
+\item{has_description_line}{does the sheet have row 2 as description of the data, if TRUE (default), remove it}
 
-\item{drive_email}{optional drive email, required if you have not already logged in or don't have it set in Env.  See gdrive_setup()}
+\item{drive_email}{optional email for log-in, see \code{\link[=gdrive_setup]{gdrive_setup()}}}
 }
 \value{
-data frame with contents of the tab
+data frame with contents of the tab, or NULL if log-in failed
 }
 \description{
-Note This is only for google sheets, not CSVs or other data files.
-this can read either type of data sheet (e.g. either tab) and returns th
-To remove the 2nd "description" row, it downloads as CSV, removes the line,
-and reads back in
-This is a generic function, and does not use a specification file, see
-read_data_sheet() below for that.
-}
-\details{
-requires Oauth and google cloud console setup
+Only for google sheets, not CSVs or other data files.  This is a generic function
+that does not use a specification file, see \code{\link[=read_data_sheet]{read_data_sheet()}} for that.
 }

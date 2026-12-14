@@ -2,7 +2,7 @@
 % Please edit documentation in R/gdrive.R
 \name{read_gcsv}
 \alias{read_gcsv}
-\title{download a CSV file from the project google shared drive and read into memory}
+\title{download a CSV file or google sheet from google drive and read into memory}
 \usage{
 read_gcsv(
   file_name_or_url,
@@ -12,23 +12,19 @@ read_gcsv(
 )
 }
 \arguments{
-\item{shared_drive}{name of the shared drive to look in, default NULL passed to get_gsfile which which reads path from environment (see get_gsfile)}
+\item{file_name_or_url}{file name (e.g. myfile.csv) with optional path, or google drive URL}
 
-\item{drive_path}{common project path to use, optional, passed to get_gsfile which reads from environment (see get_gsfile)}
+\item{shared_drive}{optional shared drive name, see \code{\link[=get_gsfile]{get_gsfile()}}}
 
-\item{has_comment_line}{=TRUE, does the google sheet have comments/directions on line 2 that needs to be stripped}
+\item{drive_path}{optional common project folder, see \code{\link[=get_gsfile]{get_gsfile()}}}
 
-\item{filepath}{full name of the CSV file (e.g. myfile.csv ) with optional partial path.}
+\item{has_comment_line}{TRUE (default) if line 2 holds comments/directions that should be removed}
 }
 \value{
-a data.frame as returned by read.csv, no row names.
+a tibble, or NULL if log-in failed
 }
 \description{
-NOTE this can import gsheet as CSV, but only the first tab.  Use read_gsheet_by_url() for multi-tab sheets
-Reads either CSV file or gsheet doc from a shared drive and reads it in as data frame.  If there are multiple files
-found with the same name on the share drive, throws a warning and reads only the first one
-it finds  (which may not be the most recent one!   )
-This is not needed for working with folders/datafiles connected to your computer
-via Google Drive Desktop (Mac/Windows), only for reading files directly the Internet via URL.  Requires access
-to a share drive
+A google sheet is exported as CSV, which includes only the first tab; use
+\code{\link[=read_gsheet_by_url]{read_gsheet_by_url()}} for other tabs.  If several files are found with the
+same name, warns and reads only the first, which may not be the most recent.
 }

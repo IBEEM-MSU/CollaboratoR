@@ -2,16 +2,16 @@
 % Please edit documentation in R/gdrive.R
 \name{gfile_modified_time}
 \alias{gfile_modified_time}
-\title{get time stamp for a particular gfile}
+\title{get the modified time stamp of a google drive file}
 \usage{
 gfile_modified_time(gfile)
 }
 \arguments{
-\item{gfile}{a file object from google drive}
+\item{gfile}{a file object (dribble) from google drive, see \code{get_gsfile()}}
 }
 \value{
 timestamp value
 }
 \description{
-get time stamp for a particular gfile
+get the modified time stamp of a google drive file
 }

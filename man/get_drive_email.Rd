@@ -2,16 +2,17 @@
 % Please edit documentation in R/gdrive.R
 \name{get_drive_email}
 \alias{get_drive_email}
-\title{pull drive email from environment}
+\title{get the Google account email to use for log-in}
 \usage{
 get_drive_email(drive_email = NULL)
 }
 \arguments{
-\item{drive_email}{optional str, email address, if not provided will use envronment}
+\item{drive_email}{optional character email address}
 }
 \value{
-string, the email to use, either what was sent or from the config
+the email to use, or gargle's default (\code{NA} unless set by option) if none is available
 }
 \description{
-convenience method for replacing an empty drive, called by drive_setup
+Optional: if no email is given or set in the environment variable \code{PROJECT_EMAIL},
+gargle uses a cached token if there is only one, otherwise asks in the browser/console.
 }

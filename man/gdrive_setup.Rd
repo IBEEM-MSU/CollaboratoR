@@ -2,23 +2,21 @@
 % Please edit documentation in R/gdrive.R
 \name{gdrive_setup}
 \alias{gdrive_setup}
-\title{connect to your google drive account, required set-up for using the google drive packages}
+\title{log in to Google for reading Drive files and Google Sheets}
 \usage{
 gdrive_setup(drive_email = NULL, reset = FALSE)
 }
 \arguments{
-\item{drive_email}{email to be used for google drive.  Reads from env var, see get_drive_email}
+\item{drive_email}{optional email of the Google account.  Defaults to the
+environment variable \code{PROJECT_EMAIL} if set, see \code{\link[=get_drive_email]{get_drive_email()}}}
 
-\item{reset}{boolean whether to start over and re-authorize}
+\item{reset}{logical, forget the current session's tokens and log in again}
 }
 \value{
-TRUE if the functions requiring the google R packages complete without error
+TRUE if both packages have a token afterwards, otherwise FALSE with a warning
 }
 \description{
-this is wrapped in a function because it has the side effect of logging in, and useful for
-the two functions to read data from sheets or CSVs.
-}
-\details{
-This setup is not needed for working with folders/datafiles connected to your computer
-via Google Drive Desktop (Mac/Windows), only for reading files directly
+Authenticates googledrive and googlesheets4 with one read-only token, using the
+browser-based OAuth flow of those packages.  Does nothing if both already have a token.
+Called by the other functions here, but can be run on its own to log in up front.
 }
